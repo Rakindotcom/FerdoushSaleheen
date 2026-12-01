@@ -43,8 +43,20 @@ export default function EnglishHomePage() {
       <SiteHeader />
       <HomeHero locale="en" />
 
-
-      <section className="border-b border-white/[0.06] bg-[#0a0a09]"><div className="page-shell grid gap-8 py-8 md:grid-cols-[auto_1fr_auto] md:items-center"><div className="flex items-center gap-4"><div className="relative size-14 overflow-hidden rounded-full border border-[#d6a642]/30"><Image src="/fsPhoto.webp" alt="Portrait of Dr. Ferdous Saleheen" fill sizes="56px" className="object-cover" /></div><div><strong className="block text-sm font-medium">Dr. Ferdoush Saleheen</strong><span className="text-xs text-[#858178]">PhD · FCILT</span></div></div><p className="max-w-2xl text-sm leading-6 text-[#99958c] md:border-l md:border-white/10 md:pl-8">Supply-chain and logistics specialist, academic, researcher, co-editor of an industry-driven SCM volume, and author of a separate work of Qur’anic reflection.</p><Link href="/en/about" className="inline-flex items-center gap-2 text-sm text-[#d6a642]">Read profile <ArrowRight className="size-4" /></Link></div></section>
+      <section className="border-b border-white/[0.06] bg-[#0a0a09]">
+        <div className="page-shell py-6 md:py-7 lg:grid lg:grid-cols-[auto_1fr_auto] lg:items-center lg:gap-8 lg:py-8">
+          <div className="hidden items-center gap-4 lg:flex">
+            <div className="relative size-14 shrink-0 overflow-hidden rounded-full border border-[#d6a642]/30">
+              <Image src="/fsPhoto.webp" alt="" fill sizes="56px" className="object-cover" />
+            </div>
+            <div><strong className="block text-sm font-medium">Dr. Ferdoush Saleheen</strong><span className="text-xs text-[#858178]">PhD · FCILT</span></div>
+          </div>
+          <p className="max-w-3xl border-l border-[#d6a642]/45 pl-4 text-sm leading-6 text-[#b1ab9e] md:pl-5 lg:max-w-2xl lg:border-white/10 lg:pl-8 lg:text-[#99958c]">
+            Supply-chain and logistics specialist, academic, researcher, co-editor of an industry-driven SCM volume, and author of a separate work of Qur’anic reflection.
+          </p>
+          <Link href="/en/about" className="hidden items-center gap-2 text-sm text-[#d6a642] lg:inline-flex">Read profile <ArrowRight className="size-4" /></Link>
+        </div>
+      </section>
 
       <HomePhotoCarousel locale="en" />
 
