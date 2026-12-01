@@ -203,8 +203,8 @@ export function AudiobookPlayer({ tracks, locale = "bn", onShare, isShared = fal
         }}
       />
 
-      <div className="flex items-start justify-between gap-4 border-b border-white/[0.08] px-6 py-6 sm:px-8">
-        <div>
+      <div className="flex items-start justify-between gap-3 border-b border-white/[0.08] p-4 sm:gap-4 sm:p-8">
+        <div className="min-w-0 wrap-anywhere">
           <span className="text-xs font-semibold tracking-[0.13em] text-[#d6a642]">
             {copy.nowPlaying} · {copy.track} {trackIndex + 1}/{tracks.length}
           </span>
@@ -215,7 +215,7 @@ export function AudiobookPlayer({ tracks, locale = "bn", onShare, isShared = fal
             type="button"
             onClick={onShare}
             aria-label={isShared ? copy.shared : copy.share}
-            className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-3.5 text-xs font-semibold text-[#b8b3aa] transition hover:border-[#d6a642]/50 hover:text-white sm:px-4"
+            className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.035] px-3 text-xs font-semibold text-[#b8b3aa] transition hover:border-[#d6a642]/50 hover:text-white sm:px-4"
           >
             {isShared ? <Check className="size-4 text-[#efc66a]" aria-hidden="true" /> : <Share2 className="size-4" aria-hidden="true" />}
             <span className="hidden sm:inline">{isShared ? copy.shared : copy.share}</span>
@@ -223,7 +223,7 @@ export function AudiobookPlayer({ tracks, locale = "bn", onShare, isShared = fal
         ) : null}
       </div>
 
-      <div className="space-y-7 p-6 sm:p-8">
+      <div className="space-y-5 p-4 sm:space-y-7 sm:p-8">
         <div>
           <input
             type="range"
@@ -233,7 +233,7 @@ export function AudiobookPlayer({ tracks, locale = "bn", onShare, isShared = fal
             value={Math.min(currentTime, duration || 0)}
             onChange={(event) => seek(Number(event.target.value))}
             aria-label={copy.seek}
-            className="h-2 w-full cursor-pointer accent-[#d6a642]"
+            className="h-7 w-full cursor-pointer accent-[#d6a642]"
           />
           <div className="mt-2 flex justify-between font-mono text-xs text-[#8e8a81]">
             <span>{formatTime(currentTime)}</span>
@@ -287,8 +287,8 @@ export function AudiobookPlayer({ tracks, locale = "bn", onShare, isShared = fal
           </label>
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-2 border-t border-white/[0.08] pt-6">
-          <span className="mr-2 text-xs text-[#77736b]">{copy.speed}</span>
+        <div className="flex flex-wrap items-center justify-center gap-2 border-t border-white/[0.08] pt-4 sm:pt-6">
+          <span className="w-full text-center text-xs text-[#77736b] sm:mr-2 sm:w-auto">{copy.speed}</span>
           {playbackRates.map((rate) => (
             <button
               key={rate}
@@ -296,7 +296,7 @@ export function AudiobookPlayer({ tracks, locale = "bn", onShare, isShared = fal
               onClick={() => setPlaybackRate(rate)}
               aria-pressed={playbackRate === rate}
               className={cn(
-                "rounded-full border px-3 py-1.5 text-xs transition",
+                "min-h-11 min-w-11 rounded-full border px-2.5 text-xs transition",
                 playbackRate === rate
                   ? "border-[#d6a642] bg-[#d6a642]/15 text-[#efc66a]"
                   : "border-white/10 text-[#8e8a81] hover:border-white/25 hover:text-white",

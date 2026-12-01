@@ -70,7 +70,7 @@ export function GalleryExperience({ locale }: { locale: SiteLocale }) {
   }, [activeIndex, closeLightbox, showNext, showPrevious]);
 
   return (
-    <section className="relative overflow-hidden py-20 md:py-28">
+    <section className="relative overflow-hidden py-12 sm:py-20 md:py-28">
       <div className="pointer-events-none absolute -left-40 top-16 size-[30rem] rounded-full bg-[#d6a642]/[0.055] blur-[130px]" />
       <div className="page-shell relative">
         <div className="mb-10 flex flex-col gap-6 border-b border-white/[0.08] pb-8 md:flex-row md:items-end md:justify-between">
@@ -91,7 +91,7 @@ export function GalleryExperience({ locale }: { locale: SiteLocale }) {
                   setActiveIndex(null);
                 }}
                 aria-pressed={filter === filterName}
-                className={`rounded-full border px-4 py-2 text-xs font-medium transition sm:text-sm ${filter === filterName ? "border-[#d6a642]/60 bg-[#d6a642]/15 text-[#f0c86a]" : "border-white/10 bg-white/[0.025] text-[#918d84] hover:border-white/25 hover:text-white"}`}
+                className={`min-h-11 rounded-full border px-4 py-2 text-xs font-medium transition sm:text-sm ${filter === filterName ? "border-[#d6a642]/60 bg-[#d6a642]/15 text-[#f0c86a]" : "border-white/10 bg-white/[0.025] text-[#918d84] hover:border-white/25 hover:text-white"}`}
               >
                 {filterLabels[locale][filterName]}
               </button>
@@ -106,7 +106,7 @@ export function GalleryExperience({ locale }: { locale: SiteLocale }) {
               type="button"
               onClick={() => setActiveIndex(index)}
               aria-label={`${isEn ? "Open photo" : "ছবি খুলুন"}: ${isEn ? item.titleEn : item.titleBn}`}
-              className="group relative h-72 w-full overflow-hidden rounded-2xl border border-white/[0.09] bg-[#0d0d0c] shadow-[0_20px_65px_-45px_rgba(0,0,0,.9)] transition duration-300 hover:-translate-y-1 hover:border-[#d6a642]/40 sm:h-64 lg:h-60 xl:h-56"
+              className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/[0.09] bg-[#0d0d0c] shadow-[0_20px_65px_-45px_rgba(0,0,0,.9)] transition duration-300 hover:-translate-y-1 hover:border-[#d6a642]/40 sm:aspect-auto sm:h-64 lg:h-60 xl:h-56"
             >
               <Image
                 src={item.src}
@@ -115,7 +115,7 @@ export function GalleryExperience({ locale }: { locale: SiteLocale }) {
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
                 className="object-cover transition duration-700 group-hover:scale-[1.035] group-hover:opacity-90"
               />
-              <span className="absolute right-4 top-4 grid size-10 place-items-center rounded-full border border-white/15 bg-black/45 text-white opacity-0 backdrop-blur-md transition group-hover:opacity-100 group-focus-visible:opacity-100">
+              <span className="absolute right-4 top-4 grid size-10 place-items-center rounded-full border border-white/15 bg-black/45 text-white backdrop-blur-md transition group-hover:opacity-100 group-focus-visible:opacity-100 pointer-fine:opacity-0">
                 <Expand className="size-4" />
               </span>
             </button>
@@ -143,7 +143,7 @@ export function GalleryExperience({ locale }: { locale: SiteLocale }) {
                 type="button"
                 onClick={closeLightbox}
                 aria-label={isEn ? "Close photo viewer" : "ছবি প্রদর্শক বন্ধ করুন"}
-                className="grid size-10 place-items-center rounded-full border border-white/10 text-white transition hover:border-[#d6a642]/50 hover:bg-[#d6a642]/10"
+                className="grid size-11 place-items-center rounded-full border border-white/10 text-white transition hover:border-[#d6a642]/50 hover:bg-[#d6a642]/10"
               >
                 <X className="size-5" />
               </button>

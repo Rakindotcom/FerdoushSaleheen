@@ -201,37 +201,39 @@ export function AudiobookModalLauncher({
         onClick={(event) => {
           if (event.target === event.currentTarget) closeModal();
         }}
-        className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-1.5rem)] max-w-4xl overflow-y-auto rounded-[2rem] border border-white/15 bg-[#080806] p-0 text-[#f7f3e8] shadow-[0_40px_120px_rgba(0,0,0,.8)] backdrop:bg-black/80 backdrop:backdrop-blur-md"
+        className="m-auto max-h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] max-w-4xl overflow-y-auto overscroll-contain rounded-[1.5rem] border border-white/15 bg-[#080806] p-0 text-[#f7f3e8] shadow-[0_40px_120px_rgba(0,0,0,.8)] backdrop:bg-black/80 backdrop:backdrop-blur-md sm:rounded-[2rem]"
       >
         {isOpen ? (
-          <div className="relative overflow-hidden rounded-[2rem]">
+          <div className="relative">
             <div className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-[radial-gradient(circle_at_18%_15%,rgba(214,166,66,.24),transparent_58%)]" />
-            <button
-              type="button"
-              onClick={() => void shareAudiobook()}
-              aria-label={isCopied ? copy.shared : copy.share}
-              className="absolute right-[4.25rem] top-4 z-20 grid size-11 place-items-center rounded-full border border-white/15 bg-black/50 text-white backdrop-blur transition hover:border-white/35 hover:bg-black/80 sm:right-[5rem] sm:top-6"
-            >
-              {isCopied ? <Check className="size-5 text-[#efc66a]" aria-hidden="true" /> : <Share2 className="size-5" aria-hidden="true" />}
-            </button>
-            <button
-              type="button"
-              onClick={closeModal}
-              aria-label={copy.close}
-              className="absolute right-4 top-4 z-20 grid size-11 place-items-center rounded-full border border-white/15 bg-black/50 text-white backdrop-blur transition hover:border-white/35 hover:bg-black/80 sm:right-6 sm:top-6"
-            >
-              <X className="size-5" aria-hidden="true" />
-            </button>
+            <div className="sticky top-0 z-20 flex justify-end gap-2 bg-[#080806]/85 px-3 py-2 backdrop-blur sm:px-5">
+              <button
+                type="button"
+                onClick={() => void shareAudiobook()}
+                aria-label={isCopied ? copy.shared : copy.share}
+                className="grid size-11 place-items-center rounded-full border border-white/15 bg-black/50 text-white transition hover:border-white/35 hover:bg-black/80"
+              >
+                {isCopied ? <Check className="size-5 text-[#efc66a]" aria-hidden="true" /> : <Share2 className="size-5" aria-hidden="true" />}
+              </button>
+              <button
+                type="button"
+                onClick={closeModal}
+                aria-label={copy.close}
+                className="grid size-11 place-items-center rounded-full border border-white/15 bg-black/50 text-white transition hover:border-white/35 hover:bg-black/80"
+              >
+                <X className="size-5" aria-hidden="true" />
+              </button>
+            </div>
 
-            <div className="relative grid gap-5 px-5 pb-5 pt-20 sm:grid-cols-[8rem_1fr] sm:items-end sm:px-8 sm:pb-8 sm:pt-10">
-              <div className="relative aspect-[4/5] w-28 overflow-hidden rounded-xl border border-white/10 bg-black/30 shadow-2xl sm:w-32">
-                <Image src={cover} alt="" fill sizes="128px" className="object-contain" />
+            <div className="relative grid grid-cols-[4rem_minmax(0,1fr)] items-center gap-3 px-4 py-4 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-5 sm:px-8 sm:pb-8">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-white/10 bg-black/30 shadow-2xl">
+                <Image src={cover} alt="" fill sizes="(min-width: 640px) 128px, 64px" className="object-contain" />
               </div>
               <div className="min-w-0 pb-1">
                 <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.13em] text-[#d6a642]">
                   <Headphones className="size-4" aria-hidden="true" /> {copy.nowPlaying}
                 </span>
-                <h2 className="mt-3 text-balance text-2xl font-medium text-white sm:text-4xl">{title}</h2>
+                <h2 className="mt-2 text-balance text-xl font-medium leading-tight wrap-anywhere text-white sm:text-4xl">{title}</h2>
                 <p className="mt-2 text-sm text-[#aaa69c]">{author}</p>
               </div>
             </div>

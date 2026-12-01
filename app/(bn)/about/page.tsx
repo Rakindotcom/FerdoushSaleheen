@@ -49,7 +49,7 @@ export default function AboutPage() {
       ]} />
 
 
-      <section className="py-24 md:py-32">
+      <section className="py-16 sm:py-24 md:py-32">
         <div className="page-shell">
           <SectionHeading
             eyebrow="পরিচিতি"
@@ -79,7 +79,7 @@ export default function AboutPage() {
 
       <BritishpediaFeature locale="bn" />
 
-      <section className="border-y border-white/[0.07] bg-[#0a0a09] py-24 md:py-32">
+      <section className="border-y border-white/[0.07] bg-[#0a0a09] py-16 sm:py-24 md:py-32">
         <div className="page-shell">
           <SectionHeading eyebrow="অভিজ্ঞতা" description="পেশাগত পরিচিতিতে উল্লিখিত দায়িত্ব, নেতৃত্বের ভূমিকা, কর্মস্থল ও প্রাতিষ্ঠানিক প্রেক্ষাপট।">
             পেশাগত <span className="gold-text">অভিজ্ঞতা</span>
@@ -158,7 +158,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="py-24 md:py-32">
+      <section className="py-16 sm:py-24 md:py-32">
         <div className="page-shell">
           <SectionHeading eyebrow="শিক্ষা" description="ব্যবসা, লজিস্টিকস, শিল্পব্যবস্থা, অপারেশনস ম্যানেজমেন্ট ও সাপ্লাই চেইনে উচ্চশিক্ষা এবং বিশেষায়ন।">
             শিক্ষা ও <span className="gold-text">বিশেষায়ন</span>
@@ -177,7 +177,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="border-y border-white/[0.07] bg-[#0a0a09] py-24 md:py-32">
+      <section className="border-y border-white/[0.07] bg-[#0a0a09] py-16 sm:py-24 md:py-32">
         <div className="page-shell">
           <SectionHeading eyebrow="গবেষণা ও স্বীকৃতি" description="পেশাগত পরিচিতিতে উল্লিখিত গবেষণার ক্ষেত্র, পেশাগত সনদ ও নির্বাচিত প্রকাশনা।">
             গবেষণা, দক্ষতা ও <span className="gold-text">স্বীকৃতি</span>

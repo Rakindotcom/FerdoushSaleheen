@@ -65,7 +65,7 @@ export function BritishpediaFeature({ locale }: { locale: SiteLocale }) {
     <section
       id="britishpedia"
       aria-labelledby={`britishpedia-heading-${locale}`}
-      className="relative overflow-hidden border-y border-white/[0.07] bg-[#0a0a09] py-24 md:py-32"
+      className="relative overflow-hidden border-y border-white/[0.07] bg-[#0a0a09] py-16 sm:py-24 md:py-32"
     >
       <div className="pointer-events-none absolute -right-40 top-1/4 size-[32rem] rounded-full bg-[#d6a642]/[0.055] blur-[130px]" />
       <div className="page-shell relative">

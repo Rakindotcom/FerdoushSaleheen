@@ -62,7 +62,7 @@ export function PublicationsCatalog({ locale }: { locale: SiteLocale }) {
 
   return (
     <>
-      <section id="supply-chain-publication" className="relative overflow-hidden border-b border-white/[0.06] py-24 md:py-32">
+      <section id="supply-chain-publication" className="relative overflow-hidden border-b border-white/[0.06] py-16 sm:py-24 md:py-32">
         <div className="pointer-events-none absolute -left-40 top-24 size-[30rem] rounded-full bg-[#4c9ab3]/[0.09] blur-[120px]" />
         <div className="page-shell relative">
           <div className="mb-12 grid gap-5 md:grid-cols-[1fr_.72fr] md:items-end">
@@ -74,12 +74,12 @@ export function PublicationsCatalog({ locale }: { locale: SiteLocale }) {
           </div>
 
           <article className="grid overflow-hidden rounded-[2rem] border border-[#5aa3b9]/25 bg-[linear-gradient(145deg,#0e181c,#0b0d0e_62%)] lg:grid-cols-[.78fr_1.22fr]">
-            <div className="relative min-h-[38rem] bg-[radial-gradient(circle_at_center,rgba(79,155,181,.18),transparent_62%)]">
+            <div className="relative min-h-[clamp(18rem,65vw,28rem)] bg-[radial-gradient(circle_at_center,rgba(79,155,181,.18),transparent_62%)] lg:min-h-[38rem]">
               <Image src={sustainableSupplyChainBook.cover} alt={`Cover of ${sustainableSupplyChainBook.title}: ${sustainableSupplyChainBook.subtitle}`} fill priority sizes="(max-width: 1024px) 100vw, 40vw" className="object-contain p-9 drop-shadow-[0_32px_42px_rgba(0,0,0,.65)] md:p-14" />
             </div>
-            <div className="flex flex-col justify-center border-t border-white/10 p-7 md:p-12 lg:border-l lg:border-t-0">
+            <div className="flex min-w-0 flex-col justify-center border-t border-white/10 p-5 sm:p-7 md:p-12 lg:border-l lg:border-t-0">
               <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.12em] text-[#83ccdf]"><BookOpenText className="size-4" /> {text.academicEyebrow}</span>
-              <h3 className="mt-5 text-balance text-4xl font-medium leading-[1.03] text-white md:text-6xl">{sustainableSupplyChainBook.title}</h3>
+              <h3 className="mt-5 text-balance text-3xl font-medium leading-[1.08] text-white sm:text-4xl md:text-6xl">{sustainableSupplyChainBook.title}</h3>
               <p className="mt-4 max-w-xl text-lg font-medium leading-7 text-[#83ccdf]">{sustainableSupplyChainBook.subtitle}</p>
               <p className="mt-6 max-w-xl text-base leading-8 text-[#a4a6a0]">{text.academicDescription}</p>
 
@@ -105,7 +105,7 @@ export function PublicationsCatalog({ locale }: { locale: SiteLocale }) {
         </div>
       </section>
 
-      <section id="dawah-publication" className="relative overflow-hidden bg-[#090908] py-24 md:py-32">
+      <section id="dawah-publication" className="relative overflow-hidden bg-[#090908] py-16 sm:py-24 md:py-32">
         <div className="pointer-events-none absolute -right-40 top-24 size-[30rem] rounded-full bg-[#d6a642]/[0.07] blur-[120px]" />
         <div className="page-shell relative">
           <div className="mb-12 grid gap-5 md:grid-cols-[1fr_.72fr] md:items-end">
@@ -117,15 +117,15 @@ export function PublicationsCatalog({ locale }: { locale: SiteLocale }) {
           </div>
 
           <article className="grid overflow-hidden rounded-[2rem] border border-[#d6a642]/20 bg-[#0d0c0a] lg:grid-cols-[.78fr_1.22fr]">
-            <div className="relative min-h-[36rem] bg-[radial-gradient(circle_at_center,rgba(214,166,66,.14),transparent_60%)]">
+            <div className="relative min-h-[clamp(18rem,65vw,28rem)] bg-[radial-gradient(circle_at_center,rgba(214,166,66,.14),transparent_60%)] lg:min-h-[36rem]">
               <Image src="/bookImage.webp" alt={locale === "en" ? "Cover of Surah Al-Fatihah: The Seven Verses" : "সুরা আল-ফাতিহা: সাতটি আয়াত বইয়ের প্রচ্ছদ"} fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-contain p-10 drop-shadow-[0_30px_45px_rgba(0,0,0,.7)] md:p-16" />
             </div>
-            <div className="flex flex-col justify-center border-t border-white/10 p-7 md:p-12 lg:border-l lg:border-t-0">
+            <div className="flex min-w-0 flex-col justify-center border-t border-white/10 p-5 sm:p-7 md:p-12 lg:border-l lg:border-t-0">
               <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.13em] text-[#d6a642]"><HeartHandshake className="size-4" /> {text.dawahEyebrow}</span>
-              <h3 className="mt-5 text-balance text-4xl font-medium leading-tight text-white md:text-6xl">{locale === "en" ? "Surah Al-Fatihah: The Seven Verses" : "সুরা আল-ফাতিহা: সাতটি আয়াত"}</h3>
+              <h3 className="mt-5 text-balance text-3xl font-medium leading-tight text-white sm:text-4xl md:text-6xl">{locale === "en" ? "Surah Al-Fatihah: The Seven Verses" : "সুরা আল-ফাতিহা: সাতটি আয়াত"}</h3>
               <p className="mt-6 max-w-xl text-base leading-8 text-[#99958c]">{text.dawahDescription}</p>
               <div className="mt-7 flex flex-wrap gap-2">{text.tags.map((tag) => <span key={tag} className="rounded-full border border-white/10 px-3 py-1.5 text-xs text-[#aaa69c]">{tag}</span>)}</div>
-              <dl className="mt-8 grid grid-cols-3 gap-5 border-y border-white/[0.08] py-6 text-sm">
+              <dl className="mt-8 grid grid-cols-[repeat(auto-fit,minmax(min(100%,6rem),1fr))] gap-4 border-y border-white/[0.08] py-6 text-sm">
                 <div><dt className="text-[#68655f]">{text.author}</dt><dd className="mt-1 text-white">{locale === "en" ? "Ferdoush Saleheen" : "ফেরদৌস সালেহীন"}</dd></div>
                 <div><dt className="text-[#68655f]">{text.language}</dt><dd className="mt-1 text-white">{text.bangla}</dd></div>
                 <div><dt className="text-[#68655f]">{text.format}</dt><dd className="mt-1 text-white">{text.hardcover}</dd></div>

@@ -24,7 +24,7 @@ export default function EnglishPodcastPage() {
       hero={<PodcastHero locale="en" />}
     >
       <StructuredData data={createBreadcrumbJsonLd([{ name: "Home", path: "/en" }, { name: "Podcast", path: "/en/podcast" }])} />
-      <section id="featured-podcast" className="py-24 md:py-32">
+      <section id="featured-podcast" className="py-16 sm:py-24 md:py-32">
         <div className="page-shell">
           <SectionHeading eyebrow="Featured episode" description="Watch and listen directly from YouTube.">Latest <span className="gold-text">conversation</span></SectionHeading>
           <article className="overflow-hidden rounded-3xl border border-white/10 bg-[#0d0d0c] p-2 sm:p-3">
@@ -36,7 +36,7 @@ export default function EnglishPodcastPage() {
           </article>
         </div>
       </section>
-      <section className="border-t border-white/[0.07] bg-[#0a0a09] py-24"><div className="page-shell"><SectionHeading eyebrow="Episodes">More <span className="gold-text">episodes</span></SectionHeading><div className="grid gap-6 md:grid-cols-2">{podcastEpisodes.slice(1).map((episode) => <article key={episode.videoId} className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0e0e0d] p-2"><YouTubeEmbed videoId={episode.videoId} title={episode.titleEn} locale="en" className="rounded-xl" /><div className="px-3 py-4"><span className="inline-flex items-center gap-2 text-xs text-[#d6a642]"><Play className="size-4 fill-current" /> Episode {episode.number}</span><h3 className="mt-2 text-lg font-medium leading-snug text-white">{episode.titleEn}</h3><span className="mt-3 block text-xs text-[#8e8a81]">Open player</span></div></article>)}</div></div></section>
+      <section className="border-t border-white/[0.07] bg-[#0a0a09] py-16 sm:py-24"><div className="page-shell"><SectionHeading eyebrow="Episodes">More <span className="gold-text">episodes</span></SectionHeading><div className="grid gap-6 md:grid-cols-2">{podcastEpisodes.slice(1).map((episode) => <article key={episode.videoId} className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0e0e0d] p-2"><YouTubeEmbed videoId={episode.videoId} title={episode.titleEn} locale="en" className="rounded-xl" /><div className="px-3 py-4"><span className="inline-flex items-center gap-2 text-xs text-[#d6a642]"><Play className="size-4 fill-current" /> Episode {episode.number}</span><h3 className="mt-2 text-lg font-medium leading-snug text-white">{episode.titleEn}</h3><span className="mt-3 block text-xs text-[#8e8a81]">Open player</span></div></article>)}</div></div></section>
     </InnerPage>
   );
 }

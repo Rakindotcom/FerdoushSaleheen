@@ -64,7 +64,7 @@ export function FacebookVideoEmbed({
         <span className="absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[#d6a642] text-black shadow-[0_10px_40px_rgba(0,0,0,.45)] transition duration-300 group-hover:scale-110">
           <Play className="ml-1 size-6 fill-current" />
         </span>
-        <span className="absolute bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/20 bg-black/65 px-5 py-2.5 text-sm font-semibold backdrop-blur-md transition group-hover:border-[#d6a642]/60 group-hover:text-[#efc976]">
+        <span className="absolute inset-x-2 bottom-5 mx-auto w-fit max-w-[calc(100%-1rem)] rounded-full border border-white/20 bg-black/65 px-4 py-2.5 text-sm font-semibold backdrop-blur-md transition group-hover:border-[#d6a642]/60 group-hover:text-[#efc976]">
           {locale === "en" ? "Watch video" : "ভিডিও দেখুন"}
         </span>
       </button>
@@ -74,19 +74,19 @@ export function FacebookVideoEmbed({
           role="dialog"
           aria-modal="true"
           aria-label={title}
-          className="fixed inset-0 z-[100] grid place-items-center bg-black/85 p-4 backdrop-blur-md sm:p-8"
+          className="fixed inset-0 z-[100] flex overflow-y-auto bg-black/85 p-4 backdrop-blur-md sm:px-8"
           onMouseDown={() => setIsOpen(false)}
         >
-          <div className="relative w-full max-w-md" onMouseDown={(event) => event.stopPropagation()}>
+          <div className="m-auto grid w-full max-w-[min(28rem,calc((100dvh-6rem)*9/16))] gap-2" onMouseDown={(event) => event.stopPropagation()}>
             <button
               type="button"
               onClick={() => setIsOpen(false)}
               aria-label={locale === "en" ? "Close video" : "ভিডিও বন্ধ করুন"}
-              className="absolute -top-14 right-0 grid size-11 place-items-center rounded-full border border-white/20 bg-black/70 text-white transition hover:border-[#d6a642]/60 hover:text-[#d6a642]"
+              className="grid size-11 place-items-center justify-self-end rounded-full border border-white/20 bg-black/70 text-white transition hover:border-[#d6a642]/60 hover:text-[#d6a642]"
             >
               <X className="size-5" />
             </button>
-            <div className="relative aspect-[9/16] max-h-[calc(100vh-7rem)] overflow-hidden rounded-2xl border border-white/15 bg-black shadow-2xl">
+            <div className="relative aspect-[9/16] overflow-hidden rounded-2xl border border-white/15 bg-black shadow-2xl">
               <iframe
                 src={embedUrl}
                 title={title}

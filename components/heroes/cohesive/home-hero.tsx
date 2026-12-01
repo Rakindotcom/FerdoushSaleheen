@@ -12,7 +12,7 @@ export function HomeHero({ locale = "bn" }: HomeHeroProps) {
   const isEn = locale === "en";
 
   return (
-    <HeroFrame locale={locale} home className="pt-32 md:pt-36">
+    <HeroFrame locale={locale} home className="pt-28 md:pt-36">
       <div className="home-hero-layout relative flex flex-col items-center text-center">
         <div className="pointer-events-none absolute left-1/2 top-48 h-96 w-96 -translate-x-1/2 rounded-full bg-[#d6a642]/10 blur-[110px] md:h-[32rem] md:w-[32rem]" />
         <div className="pointer-events-none absolute inset-x-0 top-24 mx-auto h-px max-w-5xl bg-gradient-to-r from-transparent via-white/10 to-transparent" />
@@ -34,7 +34,7 @@ export function HomeHero({ locale = "bn" }: HomeHeroProps) {
           </div>
         </div>
 
-        <div className="home-hero-stage relative mt-8 w-full max-w-6xl flex-1">
+        <div className="home-hero-stage relative mt-5 grid w-full max-w-6xl flex-1 place-items-center md:mt-8">
           <div className="home-hero-orbit pointer-events-none absolute left-1/2 top-8 -translate-x-1/2 rounded-full border border-[#d6a642]/20" />
           <div className="home-hero-orbit-inner pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-full border border-dashed border-white/10" />
           <div className="pointer-events-none absolute left-1/2 top-1/2 h-px w-full max-w-5xl -translate-x-1/2 bg-gradient-to-r from-transparent via-[#d6a642]/25 to-transparent" />
@@ -51,7 +51,7 @@ export function HomeHero({ locale = "bn" }: HomeHeroProps) {
             <p className="mt-2 text-sm leading-6 text-[#8f8a81]">{isEn ? "Connecting regional practice with global ideas" : "আঞ্চলিক অভিজ্ঞতা ও বৈশ্বিক ভাবনার সংযোগ"}</p>
           </div>
 
-          <div className="absolute inset-x-2 top-1/2 z-10 mx-auto max-w-xl -translate-y-1/2 rounded-2xl border border-white/10 bg-[#0a0a09]/90 px-5 py-4 text-center shadow-[0_18px_60px_rgba(0,0,0,.45)] backdrop-blur-xl sm:px-7">
+          <div className="relative z-10 w-full max-w-xl rounded-2xl border border-white/10 bg-[#0a0a09]/90 px-5 py-4 text-center shadow-[0_18px_60px_rgba(0,0,0,.45)] backdrop-blur-xl sm:px-7">
             <div className="flex flex-col items-center justify-center gap-1 sm:flex-row sm:gap-3">
               <span className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-[#d6a642]">{isEn ? "Current role" : "বর্তমান দায়িত্ব"}</span>
               <span className="hidden h-3 w-px bg-white/15 sm:block" />

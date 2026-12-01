@@ -25,7 +25,7 @@ export default function EnglishVideosPage() {
       hero={<VideosHero locale="en" />}
     >
       <StructuredData data={createBreadcrumbJsonLd([{ name: "Home", path: "/en" }, { name: "Videos", path: "/en/videos" }])} />
-      <section id="video-grid" className="py-24 md:py-32">
+      <section id="video-grid" className="py-16 sm:py-24 md:py-32">
 
         <div className="page-shell">
           <SelectedYouTubeVideo locale="en" />

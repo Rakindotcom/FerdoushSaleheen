@@ -28,7 +28,7 @@ export function VideosHero({ locale = "bn" }: VideosHeroProps) {
             <a key={video.id} href={video.url} target="_blank" rel="noreferrer" className="group relative aspect-[9/16] overflow-hidden rounded-2xl border border-white/[0.08] bg-black">
               <Image src={`/facebook-videos/${video.id}.webp`} alt={isEn ? video.titleEn : video.titleBn} fill priority={index === 0} sizes="(max-width: 1024px) 30vw, 210px" className="object-cover transition duration-500 group-hover:scale-[1.03]" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/10" />
-              <span className="absolute bottom-3 right-3 grid size-10 place-items-center rounded-full bg-[#f7f3e8] text-[#090806]"><Play className="ml-0.5 size-4 fill-current" /></span>
+              <span className="absolute bottom-2 right-2 grid size-8 place-items-center rounded-full bg-[#f7f3e8] text-[#090806] sm:bottom-3 sm:right-3 sm:size-10"><Play className="ml-0.5 size-4 fill-current" /></span>
               <span className="absolute left-3 top-3 text-xs font-semibold text-white/80">0{index + 1}</span>
             </a>
           ))}

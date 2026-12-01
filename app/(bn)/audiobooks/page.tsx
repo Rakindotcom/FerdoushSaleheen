@@ -49,7 +49,7 @@ export default function AudiobooksPage() {
       hero={<AudiobookHero locale="bn" />}
     >
       <StructuredData data={[audiobookJsonLd, createBreadcrumbJsonLd([{ name: "হোমপেজ", path: "/" }, { name: "অডিওবুক", path: "/audiobooks" }])]} />
-      <section id="audiobook-player-section" className="py-24 md:py-32">
+      <section id="audiobook-player-section" className="py-16 sm:py-24 md:py-32">
 
         <div className="page-shell">
           <SectionHeading

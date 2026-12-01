@@ -40,7 +40,7 @@ export function LanguagePreferenceGate() {
   useEffect(() => {
     if (state !== "prompt") return;
 
-    englishButtonRef.current?.focus();
+    englishButtonRef.current?.focus({ preventScroll: true });
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
@@ -69,13 +69,13 @@ export function LanguagePreferenceGate() {
   }
 
   return (
-    <div className="fixed inset-0 z-[200] grid place-items-center overflow-y-auto bg-black/90 p-4 backdrop-blur-xl sm:p-8">
+    <div className="fixed inset-0 z-[200] flex overflow-y-auto overscroll-contain bg-black/90 p-4 backdrop-blur-xl sm:p-8">
       <section
         role="dialog"
         aria-modal="true"
         aria-labelledby="language-dialog-title"
         aria-describedby="language-dialog-description"
-        className="paper-noise relative w-full max-w-2xl overflow-hidden rounded-[2rem] border border-[#d6a642]/25 bg-[#0d0d0c] p-6 shadow-[0_32px_100px_rgba(0,0,0,.75)] sm:p-10"
+        className="paper-noise relative m-auto w-full max-w-2xl overflow-hidden rounded-[2rem] border border-[#d6a642]/25 bg-[#0d0d0c] p-5 shadow-[0_32px_100px_rgba(0,0,0,.75)] sm:p-10"
       >
         <div className="pointer-events-none absolute -right-20 -top-20 size-64 rounded-full bg-[#d6a642]/10 blur-[80px]" />
         <div className="relative">

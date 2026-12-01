@@ -61,7 +61,7 @@ export default function HomePage() {
 
       <HomePhotoCarousel locale="bn" />
 
-      <section id="professional-journey" className="relative overflow-hidden border-b border-white/[0.06] py-24 md:py-32">
+      <section id="professional-journey" className="relative overflow-hidden border-b border-white/[0.06] py-16 sm:py-24 md:py-32">
         <div className="pointer-events-none absolute -left-40 top-24 size-[28rem] rounded-full bg-[#d6a642]/[0.06] blur-[120px]" />
         <div className="page-shell relative">
           <div className="mb-14 grid gap-6 md:grid-cols-[1fr_.72fr] md:items-end">
@@ -135,7 +135,7 @@ export default function HomePage() {
 
       <BritishpediaFeature locale="bn" />
 
-      <section className="relative overflow-hidden py-24 md:py-32">
+      <section className="relative overflow-hidden py-16 sm:py-24 md:py-32">
         <div className="page-shell">
           <div className="mb-14 grid gap-6 md:grid-cols-[1fr_.7fr] md:items-end">
             <div><span className="eyebrow mb-5">অফিসিয়াল প্ল্যাটফর্ম</span><h2 className="section-title text-balance">পরিচিতি, বই ও <span className="gold-text">পডকাস্ট</span></h2></div>
@@ -156,7 +156,7 @@ export default function HomePage() {
 
       <PublicationsOverview locale="bn" />
 
-      <section id="linkedin-highlights" className="relative overflow-hidden border-b border-white/[0.06] bg-[#0a0a09] py-24 md:py-32">
+      <section id="linkedin-highlights" className="relative overflow-hidden border-b border-white/[0.06] bg-[#0a0a09] py-16 sm:py-24 md:py-32">
         <div className="pointer-events-none absolute -right-32 top-20 size-96 rounded-full bg-[#0a66c2]/[0.06] blur-[110px]" />
         <div className="page-shell relative">
           <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -192,7 +192,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="podcast" className="relative overflow-hidden py-24 md:py-32">
+      <section id="podcast" className="relative overflow-hidden py-16 sm:py-24 md:py-32">
         <div className="absolute -left-32 top-32 size-96 rounded-full bg-[#d6a642]/[0.05] blur-[100px]" />
         <div className="page-shell relative">
           <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">

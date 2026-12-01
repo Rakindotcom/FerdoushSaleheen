@@ -27,13 +27,13 @@ export function BooksHero({ locale = "bn" }: BooksHeroProps) {
           </div>
         </div>
 
-        <div className="grid gap-4 rounded-3xl border border-white/[0.08] bg-[#0d0d0c] p-4 sm:grid-cols-2 sm:p-6">
-          <a href={sustainableSupplyChainBook.purchaseLinks[0].href} target="_blank" rel="noreferrer" className="group rounded-2xl border border-white/[0.08] bg-[#11110f] p-4 transition hover:border-[#d6a642]/35">
+        <div className="grid grid-cols-2 gap-2 rounded-3xl border border-white/[0.08] bg-[#0d0d0c] p-2 sm:gap-4 sm:p-6">
+          <a href={sustainableSupplyChainBook.purchaseLinks[0].href} target="_blank" rel="noreferrer" className="group rounded-2xl border border-white/[0.08] bg-[#11110f] p-2 transition hover:border-[#d6a642]/35 sm:p-4">
             <div className="relative mx-auto aspect-[3/4] w-full max-w-52 overflow-hidden rounded-xl shadow-2xl"><Image src={sustainableSupplyChainBook.cover} alt={sustainableSupplyChainBook.title} fill priority sizes="220px" className="object-cover" /></div>
             <span className="mt-4 block text-xs text-[#d6a642]">01 · CRC Press</span>
             <p className="mt-2 text-sm font-medium leading-6 text-white">Sustainable Supply Chain Management</p>
           </a>
-          <a href={bookPurchaseUrl} target="_blank" rel="noreferrer" className="group rounded-2xl border border-white/[0.08] bg-[#11110f] p-4 transition hover:border-[#d6a642]/35">
+          <a href={bookPurchaseUrl} target="_blank" rel="noreferrer" className="group rounded-2xl border border-white/[0.08] bg-[#11110f] p-2 transition hover:border-[#d6a642]/35 sm:p-4">
             <div className="relative mx-auto aspect-[3/4] w-full max-w-52 overflow-hidden rounded-xl shadow-2xl"><Image src="/bookImage.webp" alt={isEn ? "Surah Al-Fatihah: Seven Verses" : "সূরা আল-ফাতিহা: সাতটি আয়াত"} fill priority sizes="220px" className="object-cover" /></div>
             <span className="mt-4 block text-xs text-[#d6a642]">02 · {isEn ? "Qur’anic reflection" : "কুরআনিক মনন"}</span>
             <p className="mt-2 text-sm font-medium leading-6 text-white">{isEn ? "Surah Al-Fatihah: Seven Verses" : "সূরা আল-ফাতিহা: সাতটি আয়াত"}</p>

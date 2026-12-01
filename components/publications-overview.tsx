@@ -51,7 +51,7 @@ export function PublicationsOverview({ locale }: { locale: SiteLocale }) {
   const booksPath = localizePath("/books", locale);
 
   return (
-    <section id="work-streams" className="relative overflow-hidden border-y border-white/[0.06] bg-[#090908] py-24 md:py-32">
+    <section id="work-streams" className="relative overflow-hidden border-y border-white/[0.06] bg-[#090908] py-16 sm:py-24 md:py-32">
       <div className="pointer-events-none absolute -left-36 top-20 size-96 rounded-full bg-[#3e7c93]/[0.08] blur-[120px]" />
       <div className="pointer-events-none absolute -right-36 bottom-10 size-96 rounded-full bg-[#d6a642]/[0.07] blur-[120px]" />
       <div className="page-shell relative">

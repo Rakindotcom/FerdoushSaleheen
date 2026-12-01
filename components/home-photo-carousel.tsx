@@ -3,93 +3,84 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Images } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type TouchEvent } from "react";
 
 import { galleryItems } from "@/lib/gallery-data";
 import type { SiteLocale } from "@/lib/locale";
 
-const visiblePhotoCount = 3;
-const cardGap = 16;
+const cloneCount = 3;
 const extendedGalleryItems = [
-  ...galleryItems.slice(-visiblePhotoCount),
+  ...galleryItems.slice(-cloneCount),
   ...galleryItems,
-  ...galleryItems.slice(0, visiblePhotoCount),
+  ...galleryItems.slice(0, cloneCount),
 ];
 
+function getPhotoIndex(trackIndex: number) {
+  return (trackIndex - cloneCount + galleryItems.length) % galleryItems.length;
+}
+
 export function HomePhotoCarousel({ locale }: { locale: SiteLocale }) {
-  const [trackIndex, setTrackIndex] = useState(visiblePhotoCount);
-  const [slideStep, setSlideStep] = useState(0);
-  const [transitionEnabled, setTransitionEnabled] = useState(false);
+  const [trackIndex, setTrackIndex] = useState(cloneCount);
+  const [visiblePhotoCount, setVisiblePhotoCount] = useState(1);
   const [isAnimating, setIsAnimating] = useState(false);
   const [paused, setPaused] = useState(false);
   const viewportRef = useRef<HTMLDivElement>(null);
+  const touchStart = useRef<{ clientX: number; clientY: number } | null>(null);
   const isEn = locale === "en";
-  const activeIndex = ((trackIndex - visiblePhotoCount) % galleryItems.length + galleryItems.length) % galleryItems.length;
+  const activeIndex = getPhotoIndex(trackIndex);
   const galleryHref = isEn ? "/en/gallery" : "/gallery";
 
   useEffect(() => {
     const viewport = viewportRef.current;
     if (!viewport) return;
 
-    const measure = () => {
-      const cardWidth = (viewport.clientWidth - cardGap * (visiblePhotoCount - 1)) / visiblePhotoCount;
-      setSlideStep(cardWidth + cardGap);
+    const updateVisiblePhotoCount = () => {
+      setVisiblePhotoCount(Number(getComputedStyle(viewport).getPropertyValue("--photo-columns")));
     };
 
-    measure();
-    const resizeObserver = new ResizeObserver(measure);
+    updateVisiblePhotoCount();
+    const resizeObserver = new ResizeObserver(updateVisiblePhotoCount);
     resizeObserver.observe(viewport);
-
-    const firstFrame = window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => setTransitionEnabled(true));
-    });
-
-    return () => {
-      window.cancelAnimationFrame(firstFrame);
-      resizeObserver.disconnect();
-    };
+    return () => resizeObserver.disconnect();
   }, []);
 
-  const showPrevious = useCallback(() => {
-    if (isAnimating || slideStep === 0) return;
-    setTransitionEnabled(true);
-    setIsAnimating(true);
-    setTrackIndex((current) => current - 1);
-  }, [isAnimating, slideStep]);
+  const movePhoto = useCallback((direction: -1 | 1) => {
+    if (isAnimating) return;
 
-  const showNext = useCallback(() => {
-    if (isAnimating || slideStep === 0) return;
-    setTransitionEnabled(true);
-    setIsAnimating(true);
-    setTrackIndex((current) => current + 1);
-  }, [isAnimating, slideStep]);
+    const animate = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setIsAnimating(animate);
+    setTrackIndex((current) => {
+      const next = current + direction;
+      return animate ? next : cloneCount + getPhotoIndex(next);
+    });
+  }, [isAnimating]);
 
   useEffect(() => {
-    if (paused || isAnimating || slideStep === 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (visiblePhotoCount < 2 || paused || isAnimating || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const timer = window.setTimeout(() => {
-      showNext();
-    }, 5500);
-
+    const timer = window.setTimeout(() => movePhoto(1), 5500);
     return () => window.clearTimeout(timer);
-  }, [isAnimating, paused, showNext, slideStep]);
+  }, [isAnimating, movePhoto, paused, visiblePhotoCount]);
 
   const handleTrackTransitionEnd = (event: React.TransitionEvent<HTMLDivElement>) => {
     if (event.currentTarget !== event.target || event.propertyName !== "transform") return;
 
     setIsAnimating(false);
-
-    let resetIndex: number | null = null;
-    if (trackIndex < visiblePhotoCount) resetIndex = galleryItems.length + visiblePhotoCount - 1;
-    if (trackIndex > galleryItems.length + visiblePhotoCount - 1) resetIndex = visiblePhotoCount;
-    if (resetIndex === null) return;
-
-    setTransitionEnabled(false);
-    setTrackIndex(resetIndex);
-    window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => setTransitionEnabled(true));
-    });
+    setTrackIndex((current) => cloneCount + getPhotoIndex(current));
   };
+
+  function handleTouchEnd(event: TouchEvent<HTMLDivElement>) {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start || event.touches.length) return;
+
+    const end = event.changedTouches[0];
+    const horizontalDistance = end.clientX - start.clientX;
+    const verticalDistance = end.clientY - start.clientY;
+    if (Math.abs(horizontalDistance) > Math.max(36, Math.abs(verticalDistance))) {
+      movePhoto(horizontalDistance < 0 ? 1 : -1);
+    }
+  }
 
   return (
     <section
@@ -104,7 +95,7 @@ export function HomePhotoCarousel({ locale }: { locale: SiteLocale }) {
     >
       <div className="pointer-events-none absolute -right-40 top-20 size-[30rem] rounded-full bg-[#d6a642]/[0.07] blur-[130px]" />
       <div className="page-shell relative">
-        <div className="mb-12 flex flex-col justify-between gap-7 md:flex-row md:items-end">
+        <div className="mb-8 flex flex-col justify-between gap-7 md:mb-12 md:flex-row md:items-end">
           <div>
             <span className="eyebrow mb-5">{isEn ? "In pictures" : "ছবিতে পথচলা"}</span>
             <h2 className="section-title text-balance">
@@ -128,82 +119,80 @@ export function HomePhotoCarousel({ locale }: { locale: SiteLocale }) {
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-[2rem] border border-white/[0.09] bg-[#0e0e0c] shadow-[0_35px_100px_-55px_rgba(214,166,66,.35)]">
-          <div className="relative overflow-hidden bg-black" style={{ padding: "1rem" }}>
-            <div ref={viewportRef} className="overflow-hidden">
+        <div className="overflow-hidden rounded-3xl border border-white/[0.09] bg-[#0e0e0c] shadow-[0_35px_100px_-55px_rgba(214,166,66,.35)] md:rounded-[2rem]">
+          <div className="bg-black p-3 md:p-4">
+            <div
+              ref={viewportRef}
+              className="touch-pan-y touch-pinch-zoom overflow-hidden [--photo-columns:1] [--photo-step:calc((100%+1rem)/var(--photo-columns))] md:[--photo-columns:2] lg:[--photo-columns:3]"
+              onTouchStart={(event) => {
+                touchStart.current = event.touches.length === 1 ? event.touches[0] : null;
+              }}
+              onTouchEnd={handleTouchEnd}
+              onTouchCancel={() => {
+                touchStart.current = null;
+              }}
+            >
               <div
+                className="flex gap-4"
                 onTransitionEnd={handleTrackTransitionEnd}
                 style={{
-                  display: "flex",
-                  gap: `${cardGap}px`,
-                  opacity: slideStep > 0 ? 1 : 0,
-                  transform: `translate3d(-${trackIndex * slideStep}px, 0, 0)`,
-                  transition: transitionEnabled ? "transform 650ms cubic-bezier(0.22, 1, 0.36, 1)" : "none",
-                  willChange: "transform",
+                  transform: `translate3d(calc(-${trackIndex} * var(--photo-step)), 0, 0)`,
+                  transition: isAnimating ? "transform 450ms cubic-bezier(0.22, 1, 0.36, 1)" : "none",
                 }}
               >
                 {extendedGalleryItems.map((item, itemIndex) => {
-                  const isClone = itemIndex < visiblePhotoCount || itemIndex >= galleryItems.length + visiblePhotoCount;
                   const isVisible = itemIndex >= trackIndex && itemIndex < trackIndex + visiblePhotoCount;
 
                   return (
                     <div
                       key={`${item.id}-${itemIndex}`}
                       aria-hidden={!isVisible}
-                      className="relative shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-[#0b0b0a] shadow-[0_20px_55px_-35px_rgba(0,0,0,.95)]"
-                      style={{ height: "20rem", flexBasis: `calc((100% - ${cardGap * (visiblePhotoCount - 1)}px) / ${visiblePhotoCount})` }}
+                      className="relative aspect-square max-h-96 shrink-0 basis-[calc(var(--photo-step)-1rem)] overflow-hidden rounded-2xl border border-white/10 bg-[#0b0b0a] md:aspect-auto md:h-72 lg:h-80"
                     >
                       <Image
                         src={item.src}
-                        alt={isVisible && !isClone ? (isEn ? item.altEn : item.altBn) : ""}
+                        alt={isEn ? item.altEn : item.altBn}
                         fill
-                        sizes="33vw"
-                        className="object-cover"
-                        priority={itemIndex >= visiblePhotoCount && itemIndex < visiblePhotoCount * 2}
+                        sizes="(min-width: 1280px) 384px, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                        className="object-contain lg:object-cover"
                       />
                     </div>
                   );
                 })}
               </div>
             </div>
+          </div>
 
+          <div className="flex items-center gap-3 border-t border-white/[0.08] p-3 sm:gap-4 sm:px-6">
             <button
               type="button"
-              onClick={showPrevious}
-              disabled={isAnimating}
+              onClick={() => movePhoto(-1)}
+              aria-disabled={isAnimating}
               aria-label={isEn ? "Show previous photo" : "আগের ছবি দেখুন"}
-              className="absolute left-6 top-1/2 z-30 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-black/60 text-white backdrop-blur-md transition hover:border-[#d6a642]/60 hover:bg-[#d6a642]/25"
-              style={{ left: "1.5rem", top: "50%", transform: "translateY(-50%)" }}
+              className="grid size-11 shrink-0 place-items-center rounded-full border border-white/10 text-white transition hover:border-[#d6a642]/60 hover:bg-[#d6a642]/15"
             >
               <ChevronLeft className="size-5" />
             </button>
-            <button
-              type="button"
-              onClick={showNext}
-              disabled={isAnimating}
-              aria-label={isEn ? "Show next photo" : "পরের ছবি দেখুন"}
-              className="absolute right-6 top-1/2 z-30 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-black/60 text-white backdrop-blur-md transition hover:border-[#d6a642]/60 hover:bg-[#d6a642]/25"
-              style={{ right: "1.5rem", top: "50%", transform: "translateY(-50%)" }}
-            >
-              <ChevronRight className="size-5" />
-            </button>
-          </div>
-
-          <div className="border-t border-white/[0.08] p-4 sm:px-6 sm:py-5">
-            <div className="flex items-center gap-4">
-              <span className="shrink-0 text-xs text-white/70">
+            <div className="flex flex-1 items-center gap-3 sm:gap-4">
+              <span className="shrink-0 text-xs tabular-nums text-white/70" aria-live={paused || visiblePhotoCount === 1 ? "polite" : "off"}>
                 {String(activeIndex + 1).padStart(2, "0")} / {String(galleryItems.length).padStart(2, "0")}
               </span>
-              <div className="flex-1 overflow-hidden rounded-full bg-white/10" style={{ height: "0.25rem" }}>
+              <div className="h-1 flex-1 overflow-hidden rounded-full bg-white/10" aria-hidden="true">
                 <div
-                  className="h-full rounded-full transition-[width] duration-500"
-                  style={{ width: `${((activeIndex + 1) / galleryItems.length) * 100}%`, height: "100%", background: "#d6a642" }}
+                  className="h-full rounded-full bg-[#d6a642] motion-safe:transition-[width] motion-safe:duration-500"
+                  style={{ width: `${((activeIndex + 1) / galleryItems.length) * 100}%` }}
                 />
               </div>
             </div>
-            <p className="mt-4 text-xs leading-5 text-[#77736b]">
-              {isEn ? "Use the arrows to browse the complete photo collection." : "সম্পূর্ণ ছবির সংগ্রহ দেখতে তীরচিহ্ন ব্যবহার করুন।"}
-            </p>
+            <button
+              type="button"
+              onClick={() => movePhoto(1)}
+              aria-disabled={isAnimating}
+              aria-label={isEn ? "Show next photo" : "পরের ছবি দেখুন"}
+              className="grid size-11 shrink-0 place-items-center rounded-full border border-white/10 text-white transition hover:border-[#d6a642]/60 hover:bg-[#d6a642]/15"
+            >
+              <ChevronRight className="size-5" />
+            </button>
           </div>
         </div>
       </div>

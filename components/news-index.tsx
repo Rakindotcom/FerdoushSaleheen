@@ -34,19 +34,19 @@ export function NewsIndex({ locale }: { locale: SiteLocale }) {
 
   return (
     <>
-      <section id="news-articles" className="relative overflow-hidden border-b border-white/[0.06] py-24 md:py-32">
+      <section id="news-articles" className="relative overflow-hidden border-b border-white/[0.06] py-16 sm:py-24 md:py-32">
         <div className="pointer-events-none absolute -right-36 top-20 size-[30rem] rounded-full bg-[#4d9db7]/[0.08] blur-[120px]" />
         <div className="page-shell relative">
           <div className="mb-10 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#83ccdf]"><Newspaper className="size-4" /> {text.featured}</div>
           <a href={featured.href} target="_blank" rel="noreferrer" className="group grid overflow-hidden rounded-[2rem] border border-[#5aa3b9]/25 bg-[linear-gradient(145deg,#0e181c,#0b0d0e_62%)] lg:grid-cols-[.92fr_1.08fr]">
-            <div className="relative min-h-[28rem] overflow-hidden bg-[#e8e8e5]">
+            <div className="relative aspect-[4/3] overflow-hidden bg-[#e8e8e5] lg:aspect-auto lg:min-h-[28rem]">
               <Image src={featured.image} alt={featured.imageAlt} fill priority sizes="(max-width: 1024px) 100vw, 46vw" className="object-cover object-center transition duration-700 group-hover:scale-[1.02]" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
               <span className="absolute bottom-5 left-5 rounded-full border border-white/15 bg-black/60 px-4 py-2 text-xs text-white backdrop-blur-md">{featured.source}</span>
             </div>
-            <div className="flex flex-col justify-center border-t border-white/[0.08] p-7 md:p-12 lg:border-l lg:border-t-0">
+            <div className="flex min-w-0 flex-col justify-center border-t border-white/[0.08] p-5 sm:p-7 md:p-12 lg:border-l lg:border-t-0">
               <div className="flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.12em]"><span className="text-[#83ccdf]">{locale === "en" ? featured.typeEn : featured.typeBn}</span><span className="text-[#555f61]">•</span><time dateTime={featured.datePublished} className="text-[#7e898b]">{locale === "en" ? featured.dateEn : featured.dateBn}</time></div>
-              <h2 className="mt-6 text-balance text-4xl font-medium leading-[1.04] text-white md:text-6xl">{featured.title}</h2>
+              <h2 className="mt-6 text-balance text-3xl font-medium leading-[1.08] text-white sm:text-4xl md:text-6xl">{featured.title}</h2>
               <p className="mt-6 max-w-xl text-base leading-8 text-[#a4a6a0]">{locale === "en" ? featured.summaryEn : featured.summaryBn}</p>
               <span className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-[#83ccdf]">{text.read} <ArrowUpRight className="size-4 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></span>
             </div>
@@ -54,7 +54,7 @@ export function NewsIndex({ locale }: { locale: SiteLocale }) {
         </div>
       </section>
 
-      <section className="bg-[#090908] py-24 md:py-32">
+      <section className="bg-[#090908] py-16 sm:py-24 md:py-32">
         <div className="page-shell">
           <div className="mb-14 grid gap-5 md:grid-cols-[1fr_.72fr] md:items-end">
             <div><span className="eyebrow mb-5">{text.source}</span><h2 className="section-title">{text.latest}</h2></div>
@@ -65,8 +65,8 @@ export function NewsIndex({ locale }: { locale: SiteLocale }) {
               const Icon = cardIcons[index] ?? Newspaper;
               const isBook = item.id === "routledge-book-listing";
               return (
-                <a key={item.id} href={item.href} target="_blank" rel="noreferrer" className="group relative flex min-h-[34rem] flex-col overflow-hidden rounded-[1.6rem] border border-white/[0.08] bg-[#0d0d0c] transition hover:border-[#d6a642]/30 hover:bg-[#12110e]">
-                  <div className={`relative h-56 overflow-hidden border-b border-white/[0.08] ${isBook ? "bg-[radial-gradient(circle_at_center,rgba(214,166,66,.16),#10100e_68%)]" : "bg-[#141413]"}`}>
+                <a key={item.id} href={item.href} target="_blank" rel="noreferrer" className="group relative flex flex-col overflow-hidden rounded-[1.6rem] border border-white/[0.08] bg-[#0d0d0c] transition hover:border-[#d6a642]/30 hover:bg-[#12110e] md:min-h-[34rem]">
+                  <div className={`relative aspect-video overflow-hidden border-b border-white/[0.08] md:aspect-auto md:h-56 ${isBook ? "bg-[radial-gradient(circle_at_center,rgba(214,166,66,.16),#10100e_68%)]" : "bg-[#141413]"}`}>
                     <Image src={item.image} alt={item.imageAlt} fill sizes="(max-width: 768px) 100vw, 50vw" className={`${isBook ? "object-contain p-5" : "object-cover object-center"} transition duration-700 group-hover:scale-[1.025]`} />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
                     <span className="absolute bottom-4 left-4 rounded-full border border-white/15 bg-black/65 px-3 py-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.1em] text-white backdrop-blur-md">{item.source}</span>
@@ -85,7 +85,7 @@ export function NewsIndex({ locale }: { locale: SiteLocale }) {
             })}
           </div>
 
-          <div id="facebook-coverage" className="mt-14 scroll-mt-28">
+          <div id="facebook-coverage" className="mt-14">
             <h2 className="mb-5 text-2xl font-medium text-white md:text-3xl">{text.facebook}</h2>
             <div className="grid gap-4 md:grid-cols-2">
               {facebookCoverage.map((item) => (

@@ -18,12 +18,12 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
   background: var(--void);
 }
 
 body {
   margin: 0;
-  overflow-x: hidden;
   background: var(--void);
   color: var(--ink);
   font-family: var(--font-montserrat), "Anek Bangla", system-ui, sans-serif;
@@ -49,6 +49,7 @@ input {
 .page-shell {
   width: min(100% - 2rem, 76rem);
   margin-inline: auto;
+  overflow-wrap: anywhere;
 }
 
 .eyebrow {
@@ -64,6 +65,7 @@ input {
 
 .eyebrow::before {
   content: "";
+  flex-shrink: 0;
   width: 2rem;
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--gold));
@@ -85,7 +87,7 @@ input {
 
 .section-title {
   max-width: 46rem;
-  font-size: clamp(2.2rem, 5vw, 4.6rem);
+  font-size: clamp(2rem, 5vw, 4.6rem);
   font-weight: 500;
   line-height: 0.98;
   letter-spacing: -0.035em;
@@ -204,10 +206,6 @@ input {
   line-height: 0.88;
 }
 
-.home-hero-layout {
-  min-height: 38rem;
-}
-
 .home-hero-title {
   max-width: 12ch;
 }
@@ -234,6 +232,21 @@ input {
   width: min(12rem, calc(100vw - 6rem));
 }
 
+@media (width < 40rem) {
+  .home-hero-title {
+    max-width: 100%;
+  }
+
+  .home-hero-title.hero-display {
+    font-size: clamp(2.75rem, 14vw, 4.25rem);
+    line-height: 0.94;
+  }
+
+  .home-hero-title.hero-display-bn {
+    line-height: 1.04;
+  }
+}
+
 @media (min-width: 40rem) {
   .home-hero-stage {
     min-height: 15rem;
@@ -251,6 +264,12 @@ input {
 @media (min-width: 48rem) {
   .home-hero-layout {
     min-height: 40rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  html {
+    scroll-padding-top: 6rem;
   }
 }
 
