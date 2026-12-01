@@ -10,7 +10,7 @@ import { absoluteUrl, createPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = createPageMetadata({
   locale: "bn",
   title: "সংবাদ ও গণমাধ্যম",
-  description: "ড. ফেরদৌস সালেহীনের সাপ্লাই চেইন নেতৃত্ব ও গবেষণাসংশ্লিষ্ট সংবাদ, মতামত নিবন্ধ এবং অফিসিয়াল প্রকাশনার আপডেট।",
+  description: "ড. ফেরদৌস সালেহীনের কাজের ওপর সংবাদ, মতামত, প্রকাশনার খবর ও Facebook ফটোকার্ড।",
   banglaPath: "/news",
   englishPath: "/en/news",
   image: "/news/gulf-news-dr-saleheen.webp",
@@ -29,7 +29,7 @@ const newsCollectionJsonLd = {
     itemListElement: newsItems.map((item, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      name: item.title,
+      name: item.titleBn ?? item.title,
       url: item.href,
     })),
   },

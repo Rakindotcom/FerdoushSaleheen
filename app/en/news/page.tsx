@@ -10,7 +10,7 @@ import { absoluteUrl, createPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = createPageMetadata({
   locale: "en",
   title: "News and Media",
-  description: "Media coverage, opinion articles, and official publication news related to Dr. Ferdoush Saleheen’s supply-chain leadership and scholarship.",
+  description: "Media coverage, opinion articles, publication news, and Facebook photocards about Dr. Ferdoush Saleheen’s work.",
   banglaPath: "/news",
   englishPath: "/en/news",
   image: "/news/gulf-news-dr-saleheen.webp",

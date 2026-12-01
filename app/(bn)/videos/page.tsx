@@ -4,6 +4,7 @@ import { ExternalLink, Play } from "lucide-react";
 import { VideosHero } from "@/components/heroes/cohesive/videos-hero";
 import { FacebookVideoEmbed } from "@/components/facebook-video-embed";
 import { InnerPage, SectionHeading } from "@/components/inner-page";
+import { SelectedYouTubeVideo } from "@/components/selected-youtube-video";
 import { createBreadcrumbJsonLd, StructuredData } from "@/components/structured-data";
 import { facebookVideos } from "@/lib/facebook-videos";
 import { createPageMetadata } from "@/lib/seo";
@@ -12,7 +13,7 @@ export const metadata: Metadata = createPageMetadata({
   locale: "bn",
   title: "ভিডিও",
   siteNameFirst: true,
-  description: "বিশ্বাস, কুরআনিক অনুধ্যান, জীবন, নেতৃত্ব ও সাপ্লাই চেইন বিষয়ে ড. ফেরদৌস সালেহীনের নির্বাচিত Facebook ভিডিও ও রিল দেখুন।",
+  description: "বিশ্বাস, কুরআনিক অনুধ্যান, জীবন, নেতৃত্ব ও সাপ্লাই চেইন বিষয়ে নির্বাচিত YouTube ও Facebook ভিডিও এবং রিল দেখুন।",
   banglaPath: "/videos",
   englishPath: "/en/videos",
 });
@@ -27,6 +28,7 @@ export default function VideosPage() {
       <section id="video-grid" className="py-24 md:py-32">
 
         <div className="page-shell">
+          <SelectedYouTubeVideo locale="bn" />
           <SectionHeading
             eyebrow="Facebook ভিডিও"
             description="ভিডিওগুলো সরাসরি Facebook থেকে দেখুন। কোনো ভিডিও দেখা না গেলে Facebook-এ খুলুন।"

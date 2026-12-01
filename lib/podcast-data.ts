@@ -34,4 +34,4 @@ export const podcastEpisodes = [
 ] as const;
 
 export const bookPurchaseUrl =
-  "https://www.rokomari.com/book/566998/sura-al-fatiha-satti-ayat";
+  "https://www.rokomari.com/book/571208/surah-al-fatiha-satti-ayat-ja-amar-drishtibhongi-ebong-jibon-bodle-diyeche";

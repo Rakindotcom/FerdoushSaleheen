@@ -1,23 +1,27 @@
 import Image from "next/image";
-import { ArrowUpRight, BookOpenText, Library, Newspaper, Quote } from "lucide-react";
+import { ArrowUpRight, BookOpenText, ExternalLink, Library, Newspaper, Quote } from "lucide-react";
 
 import type { SiteLocale } from "@/lib/locale";
-import { newsItems } from "@/lib/news-data";
+import { facebookCoverage, newsItems } from "@/lib/news-data";
 
 const copy = {
   en: {
     featured: "Featured coverage",
     latest: "Coverage, commentary & publication news",
-    description: "Independent media coverage, co-authored opinion, and official publisher updates related to Dr. Ferdoush Saleheen’s supply-chain work.",
+    description: "Media coverage, opinion articles, and publishing news about Dr. Ferdoush Saleheen’s work in supply chain management and Qur’anic reflection.",
     read: "Read at source",
     source: "External source",
+    facebook: "Coverage on Facebook",
+    openFacebook: "Read on Facebook",
   },
   bn: {
     featured: "নির্বাচিত সংবাদ",
     latest: "সংবাদ, মতামত ও প্রকাশনার খবর",
-    description: "ড. ফেরদৌস সালেহীনের সাপ্লাই চেইনবিষয়ক কাজ নিয়ে স্বাধীন সংবাদমাধ্যমের ফিচার, যৌথ মতামত এবং অফিসিয়াল প্রকাশকের আপডেট।",
+    description: "ড. ফেরদৌস সালেহীনের সাপ্লাই চেইন ও কুরআন নিয়ে কাজের ওপর সংবাদ, মতামত এবং প্রকাশনার খবর।",
     read: "মূল সূত্রে পড়ুন",
     source: "বহিরাগত সূত্র",
+    facebook: "Facebook-এ প্রকাশিত প্রতিবেদন",
+    openFacebook: "Facebook-এ পড়ুন",
   },
 } as const;
 
@@ -72,13 +76,44 @@ export function NewsIndex({ locale }: { locale: SiteLocale }) {
                       <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-[#d6a642]"><Icon className="size-4" /> {locale === "en" ? item.typeEn : item.typeBn}</span>
                       <ArrowUpRight className="size-5 text-[#706b62] transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#d6a642]" />
                     </div>
-                    <h3 className="mt-6 max-w-xl text-balance text-2xl font-medium leading-tight text-white md:text-3xl">{item.title}</h3>
+                    <h3 className="mt-6 max-w-xl text-balance text-2xl font-medium leading-tight text-white md:text-3xl">{locale === "bn" ? item.titleBn ?? item.title : item.title}</h3>
                     <p className="mt-5 max-w-xl text-sm leading-7 text-[#969289]">{locale === "en" ? item.summaryEn : item.summaryBn}</p>
                     <div className="mt-auto flex items-end justify-between gap-4 pt-8"><time dateTime={item.datePublished} className="text-xs text-[#77736b]">{locale === "en" ? item.dateEn : item.dateBn}</time><span className="text-sm text-[#d6a642]">{text.read}</span></div>
                   </div>
                 </a>
               );
             })}
+          </div>
+
+          <div id="facebook-coverage" className="mt-14 scroll-mt-28">
+            <h2 className="mb-5 text-2xl font-medium text-white md:text-3xl">{text.facebook}</h2>
+            <div className="grid gap-4 md:grid-cols-2">
+              {facebookCoverage.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex flex-col overflow-hidden rounded-[1.6rem] border border-white/[0.08] bg-[#0d0d0c] transition hover:border-[#d6a642]/40 focus-visible:outline-2 focus-visible:outline-[#d6a642]"
+                >
+                  <Image
+                    src={item.image}
+                    alt={locale === "en" ? item.imageAltEn : item.imageAltBn}
+                    width={600}
+                    height={750}
+                    sizes="(max-width: 767px) 100vw, 50vw"
+                    className="h-auto w-full"
+                  />
+                  <div className="flex flex-1 flex-col border-t border-white/[0.08] p-7 md:p-9">
+                    <span className="text-sm text-[#a4a6a0]">{item.source}</span>
+                    <h3 className="mt-3 mb-5 text-xl font-medium leading-snug text-white">{locale === "en" ? item.titleEn : item.titleBn}</h3>
+                    <span className="mt-auto inline-flex items-center gap-2 text-sm text-[#d6a642]">
+                      {text.openFacebook} <ExternalLink className="size-4" aria-hidden="true" />
+                    </span>
+                  </div>
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </section>

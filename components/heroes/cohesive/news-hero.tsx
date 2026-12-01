@@ -13,7 +13,7 @@ export function NewsHero({ locale = "bn" }: NewsHeroProps) {
           <HeroEyebrow>{isEn ? "Coverage & commentary" : "সংবাদ ও মতামত"}</HeroEyebrow>
           <HeroTitle locale={locale}>{isEn ? <>Ideas in <span className="gold-text">public.</span></> : <>জনপরিসরে <span className="gold-text">ভাবনা।</span></>}</HeroTitle>
           <p className="mt-7 max-w-xl text-base leading-8 text-[#aaa69c] md:text-lg">
-            {isEn ? "Profiles, essays, and analysis on resilient supply chains, education, and the forces reshaping global trade." : "সহনশীল সাপ্লাই চেইন, শিক্ষা ও বৈশ্বিক বাণিজ্যের পরিবর্তন নিয়ে প্রোফাইল, প্রবন্ধ ও বিশ্লেষণ।"}
+            {isEn ? "Profiles, essays, and coverage of Dr. Ferdoush Saleheen’s work in supply chains, education, and Qur’anic reflection." : "সাপ্লাই চেইন, শিক্ষা ও কুরআনিক অনুধ্যান নিয়ে ড. ফেরদৌস সালেহীনের কাজের প্রোফাইল, প্রবন্ধ ও সংবাদ।"}
           </p>
         </div>
 
@@ -35,8 +35,9 @@ export function NewsHero({ locale = "bn" }: NewsHeroProps) {
               </div>
             ))}
           </div>
-          <div className="mt-9">
+          <div className="mt-9 flex flex-wrap gap-x-6 gap-y-4">
             <HeroTextLink href="#news-articles">{isEn ? "Browse all coverage" : "সব সংবাদ দেখুন"}</HeroTextLink>
+            <HeroTextLink href="#facebook-coverage">{isEn ? "View Facebook photocards" : "Facebook ফটোকার্ড দেখুন"}</HeroTextLink>
           </div>
         </aside>
       </div>

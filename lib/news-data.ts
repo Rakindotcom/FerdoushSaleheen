@@ -1,4 +1,22 @@
-export const newsItems = [
+type NewsItem = {
+  id: string;
+  source: string;
+  typeEn: string;
+  typeBn: string;
+  dateEn: string;
+  dateBn: string;
+  datePublished: string;
+  title: string;
+  titleBn?: string;
+  image: string;
+  imageAlt: string;
+  summaryEn: string;
+  summaryBn: string;
+  href: string;
+  featured: boolean;
+};
+
+export const newsItems: readonly NewsItem[] = [
   {
     id: "gulf-news-profile",
     source: "Gulf News",
@@ -14,6 +32,23 @@ export const newsItems = [
     summaryBn: "কর্পোরেট নেতৃত্ব থেকে একাডেমিয়ায় ড. সালেহীনের যাত্রা এবং ভবিষ্যৎ প্রবৃদ্ধির কৌশলগত চালিকা শক্তি হিসেবে সাপ্লাই চেইন নিয়ে তাঁর দৃষ্টিভঙ্গির প্রোফাইল।",
     href: "https://gulfnews.com/amp/story/gn-focus%2Ffrom-boardrooms-to-classrooms-dr-saleheens-vision-for-future-supply-chains-1.500454994",
     featured: true,
+  },
+  {
+    id: "america-bangla-surah-al-fatihah",
+    source: "America Bangla",
+    typeEn: "Feature",
+    typeBn: "ফিচার",
+    dateEn: "27 October 2026",
+    dateBn: "২৭ অক্টোবর ২০২৬",
+    datePublished: "2026-10-27",
+    title: "How the seven verses of Surah Al-Fatihah changed Dr. Ferdoush Saleheen’s outlook on life",
+    titleBn: "সূরা ফাতিহার সাত আয়াত যেভাবে বদলে দিল ড. ফেরদৌস সালেহীনের জীবনদৃষ্টি",
+    image: "/FSwithTheBook.webp",
+    imageAlt: "Dr. Ferdoush Saleheen with his book on Surah Al-Fatihah",
+    summaryEn: "America Bangla explores Dr. Saleheen’s book and how he connects the seven verses to gratitude, faith, and everyday decisions.",
+    summaryBn: "ড. সালেহীনের বই এবং এই সাত আয়াতের সঙ্গে কৃতজ্ঞতা, বিশ্বাস ও দৈনন্দিন সিদ্ধান্তের সম্পর্ক নিয়ে আমেরিকা বাংলার প্রতিবেদন।",
+    href: "https://americabangla.com/religion/102726102255",
+    featured: false,
   },
   {
     id: "bonik-barta-trade-routes",
@@ -62,5 +97,26 @@ export const newsItems = [
     summaryBn: "মো. মামুন হাবিব ও ফেরদৌস সালেহীন সম্পাদিত ১৮০ পৃষ্ঠার গ্রন্থটির অফিসিয়াল প্রকাশক পৃষ্ঠা—বিবরণ, সূচি ও সংস্করণের তথ্যসহ।",
     href: "https://www.routledge.com/Sustainable-Supply-Chain-Management-Industry-Driven-Practices-for-a-Resilient-Future/Habib-Saleheen/p/book/9781041293132",
     featured: false,
+  },
+];
+
+export const facebookCoverage = [
+  {
+    source: "Ghatona Digital",
+    titleEn: "Dr. Ferdoush Saleheen’s leadership across four Bangladeshi brands",
+    titleBn: "বাংলাদেশের চারটি প্রতিষ্ঠানে ড. ফেরদৌস সালেহীনের নেতৃত্ব",
+    image: "/news/ghatona-digital/corporate-leadership.jpg",
+    imageAltEn: "Ghatona Digital photocard about Dr. Saleheen’s career from Meena Bazar, Akij, and Partex to Sharjah Maritime Academy.",
+    imageAltBn: "মীনা বাজার, আকিজ ও পারটেক্স থেকে শারজাহ মেরিটাইম একাডেমি পর্যন্ত ড. সালেহীনের কর্মজীবন নিয়ে ঘটনার ফটোকার্ড।",
+    href: "https://www.facebook.com/share/1A3pwfzk2J/",
+  },
+  {
+    source: "Ghatona Digital",
+    titleEn: "From Dhaka’s retail supply chains to maritime logistics education",
+    titleBn: "ঢাকার খুচরা বাণিজ্যের সাপ্লাই চেইন থেকে মেরিটাইম লজিস্টিকস শিক্ষায়",
+    image: "/news/ghatona-digital/maritime-logistics-education.jpg",
+    imageAltEn: "Ghatona Digital photocard showing Dr. Saleheen holding his Sustainable Supply Chain Management book.",
+    imageAltBn: "সাসটেইনেবল সাপ্লাই চেইন ম্যানেজমেন্ট বই হাতে ড. সালেহীনকে নিয়ে ঘটনার ফটোকার্ড।",
+    href: "https://www.facebook.com/share/p/1CQyYnSBjQ/",
   },
 ] as const;
